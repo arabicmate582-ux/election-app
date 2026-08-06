@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == "admin@iamscampus.edu" ||
+        request.auth.token.email == "arabicmate582@gmail.com" ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Settings collection
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Announcements
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Positions
+    match /positions/{positionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Candidates
+    match /candidates/{candidateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow update: if true; // Allow incrementing vote count during student voting
+    }
+
+    // Students
+    match /students/{studentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+      allow update: if true; // Allow setting hasVoted = true
+    }
+
+    // Votes
+    match /votes/{voteId} {
+      allow read: if isAdmin() || resource.data.studentId == request.auth.uid;
+      allow create: if true; // Validated in app logic
+      allow update, delete: if isAdmin();
+    }
+  }
+}

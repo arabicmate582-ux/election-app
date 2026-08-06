@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student voter account in IAMS Campus",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 50 },
+        "name": { "type": "string", "maxLength": 100 },
+        "department": { "type": "string", "maxLength": 100 },
+        "semester": { "type": "string", "maxLength": 20 },
+        "password": { "type": "string", "maxLength": 100 },
+        "photo": { "type": "string", "maxLength": 500 },
+        "hasVoted": { "type": "boolean" },
+        "votedAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["studentId", "name", "department", "semester", "hasVoted"]
+    },
+    "Candidate": {
+      "title": "Candidate",
+      "description": "Election candidate competing for a position",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "name": { "type": "string", "maxLength": 100 },
+        "photo": { "type": "string", "maxLength": 500 },
+        "position": { "type": "string", "maxLength": 100 },
+        "department": { "type": "string", "maxLength": 100 },
+        "manifesto": { "type": "string", "maxLength": 1000 },
+        "campaignMessage": { "type": "string", "maxLength": 1000 },
+        "achievements": { "type": "string", "maxLength": 1000 },
+        "votesCount": { "type": "number" }
+      },
+      "required": ["id", "name", "position", "department", "manifesto"]
+    },
+    "Position": {
+      "title": "Position",
+      "description": "Election role or post (e.g. Chairman, Secretary)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "title"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "Individual vote cast by a student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100 },
+        "studentId": { "type": "string", "maxLength": 50 },
+        "candidateId": { "type": "string", "maxLength": 50 },
+        "position": { "type": "string", "maxLength": 100 },
+        "timestamp": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "studentId", "candidateId", "position", "timestamp"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Notice board post for the campus election",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "date": { "type": "string", "maxLength": 50 },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] }
+      },
+      "required": ["id", "title", "description", "date"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Global election configuration and settings",
+      "type": "object",
+      "properties": {
+        "collegeName": { "type": "string", "maxLength": 100 },
+        "collegeLogo": { "type": "string", "maxLength": 500 },
+        "electionName": { "type": "string", "maxLength": 100 },
+        "electionDate": { "type": "string", "maxLength": 50 },
+        "votingStartTime": { "type": "string", "maxLength": 50 },
+        "votingEndTime": { "type": "string", "maxLength": 50 },
+        "votingOpen": { "type": "boolean" },
+        "resultPublished": { "type": "boolean" }
+      },
+      "required": ["collegeName", "electionName", "votingOpen", "resultPublished"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "List of 70 registered student voters"
+    },
+    "/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/Candidate" },
+      "description": "Election candidates"
+    },
+    "/positions/{positionId}": {
+      "schema": { "$ref": "#/entities/Position" },
+      "description": "Election positions"
+    },
+    "/votes/{voteId}": {
+      "schema": { "$ref": "#/entities/Vote" },
+      "description": "Cast votes"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Notice board posts"
+    },
+    "/settings/config": {
+      "schema": { "$ref": "#/entities/Setting" },
+      "description": "Global election settings document"
+    }
+  }
+}

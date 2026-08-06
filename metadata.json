@@ -1,0 +1,6 @@
+{
+  "name": "Smart Campus Election",
+  "description": "Smart Campus Election System for IAMS Campus - Secure, lightweight election app with student voting, candidate profiles, admin dashboard, live results, and EVM sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
